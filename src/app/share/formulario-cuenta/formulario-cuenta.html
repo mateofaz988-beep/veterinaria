@@ -1,0 +1,84 @@
+<div class="min-h-screen pt-24 pb-12 bg-slate-950 flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-8 transform transition-all hover:border-blue-900/50">
+    
+    <div class="text-center mb-8">
+      <div class="inline-block p-3 rounded-full bg-blue-600/10 mb-3 border border-blue-500/20">
+        <span class="text-4xl">🐾</span>
+      </div>
+      <h2 class="text-2xl font-bold text-white tracking-tight">MediVet Pro</h2>
+      <p class="text-slate-400 text-sm mt-1 italic">Registro de nueva cuenta veterinaria</p>
+    </div>
+
+    <form [formGroup]="formCuenta" (ngSubmit)="registrar()" class="space-y-5">
+      
+      <div class="relative">
+        <label for="email" class="block mb-2 text-sm font-medium text-slate-300">Correo Electrónico</label>
+        <input 
+          formControlName="email" 
+          type="email" 
+          id="email" 
+          class="w-full bg-slate-850 border border-slate-700 text-white text-sm rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent block p-3 outline-none transition-all placeholder-slate-600 shadow-inner"
+          placeholder="ejemplo@medivet.com">
+        
+        @if (formCuenta.get('email')?.invalid && (formCuenta.get('email')?.dirty || formCuenta.get('email')?.touched)) {
+          <div class="flex items-center gap-1 mt-2 text-red-400 animate-pulse">
+            <span class="text-[11px] font-semibold uppercase tracking-wider">
+              * El formato del correo no es válido
+            </span>
+          </div>
+        }
+      </div>
+
+      <div class="relative">
+        <label for="password" class="block mb-2 text-sm font-medium text-slate-300">Contraseña</label>
+        <input 
+          formControlName="password" 
+          type="password" 
+          id="password" 
+          class="w-full bg-slate-850 border border-slate-700 text-white text-sm rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent block p-3 outline-none transition-all placeholder-slate-600 shadow-inner"
+          placeholder="••••••••">
+        
+        @if (formCuenta.get('password')?.invalid && (formCuenta.get('password')?.dirty || formCuenta.get('password')?.touched)) {
+          <div class="flex items-center gap-1 mt-2 text-amber-400">
+            <span class="text-[11px] italic leading-tight">
+              * Requiere mínimo 8 caracteres, letras y al menos un número
+            </span>
+          </div>
+        }
+      </div>
+
+      <div class="relative">
+        <label for="clave2" class="block mb-2 text-sm font-medium text-slate-300">Confirmar Contraseña</label>
+        <input 
+          formControlName="clave2" 
+          type="password" 
+          id="clave2" 
+          class="w-full bg-slate-850 border border-slate-700 text-white text-sm rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent block p-3 outline-none transition-all placeholder-slate-600 shadow-inner"
+          placeholder="Repite tu clave">
+        
+        @if (formCuenta.hasError('noCoincide') && formCuenta.get('clave2')?.touched) {
+          <div class="flex items-center gap-1 mt-2 text-red-400">
+            <span class="text-[11px] font-bold tracking-tighter uppercase">
+              * Las contraseñas no coinciden
+            </span>
+          </div>
+        }
+      </div>
+
+      <div class="pt-4">
+        <button 
+          type="submit" 
+          [disabled]="formCuenta.invalid"
+          class="w-full text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-800 font-bold rounded-xl text-sm px-5 py-4 text-center transition-all transform active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:grayscale shadow-lg shadow-blue-900/30">
+          Registrar en MediVet
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center mt-6 pt-6 border-t border-slate-800 text-[11px] text-slate-500">
+        <span>© 2026 MediVet Pro System</span>
+        <a routerLink="/home" class="text-blue-500 hover:text-blue-400 font-medium transition-colors">Volver al Inicio</a>
+      </div>
+
+    </form>
+  </div>
+</div>
